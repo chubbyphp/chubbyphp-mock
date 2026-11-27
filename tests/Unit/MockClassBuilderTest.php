@@ -96,6 +96,9 @@ final class MockClassBuilderTest extends TestCase
 
         $cwd = getcwd();
 
+        // since PHP 8.6 boolean constants are rendered as true/false instead of 1/(empty)
+        $boolean = \PHP_VERSION_ID >= 80600 ? 'true' : '1';
+
         self::assertSame(
             <<<EOT
                 Class [ <user> final class Chubbyphp_Tests_Mock_Sample_DefaultParameters_Mock extends Chubbyphp\\Tests\\Mock\\Sample\\DefaultParameters ] {
@@ -103,7 +106,7 @@ final class MockClassBuilderTest extends TestCase
 
                   - Constants [6] {
                     Constant [ public null NULL ] {  }
-                    Constant [ public bool BOOLEAN ] { 1 }
+                    Constant [ public bool BOOLEAN ] { {$boolean} }
                     Constant [ public int INT ] { 5 }
                     Constant [ public float FLOAT ] { 9.81 }
                     Constant [ public string STRING ] { string }
